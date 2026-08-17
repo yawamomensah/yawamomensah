@@ -24,7 +24,7 @@ Implemented perspective-correct texture mapping, Z-buffering, six-plane frustum 
 
 The project focused on understanding what graphics APIs normally abstract away: projection, rasterization, visibility, clipping, and perspective.
 
-<img src="https://raw.githubusercontent.com/hyperactive-panda111/3dsoftwarerenderer/main/assets/multi-mesh-annotated.png" alt="Annotated render showing multi-mesh loading, texture sampling, and wireframe overlay" width="700">
+<img src="https://raw.githubusercontent.com/hyperactive-panda111/3dsoftwarerenderer/main/assets/renderer-annotated.png" alt="Annotated render showing multi-mesh loading, texture sampling, and wireframe overlay" width="700">
 
 ---
 
