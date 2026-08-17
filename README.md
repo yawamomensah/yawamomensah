@@ -10,7 +10,7 @@ I learn by building things from first principles: remove the abstraction, implem
 
 ### [Nand2Tetris - Computing Platform from First Principles](https://github.com/hyperactive-panda111/nand2tetris)
 
-Built a complete computing platform from NAND gates upward - boolean logic, ALU, CPU, memory, assembler, VM translator, and Jack compiler, implemented in HDL and C.
+Built a complete computing platform from NAND gates upward - boolean logic, ALU, CPU, memory, assembler, VM translator, and Jack compiler, implemented in **HDL** and **C**.
 
 The VM translator implements virtual memory segments, arithmetic and logical operations, and a complete function calling convention in generated Hack assembly. The compiler pipeline extends from tokenization and parsing through code generation, with end-to-end execution verified through Pong.
 
@@ -18,7 +18,7 @@ Currently building the OS module: math routines and a memory allocator running o
 
 ### [3D Graphics Engine](https://github.com/hyperactive-panda111/3dsoftwarerenderer)
 
-Built a CPU-based 3D rendering pipeline without graphics APIs - SDL is used only for windowing.
+Built a CPU-based 3D rendering pipeline in **C** without graphics APIs - SDL is used only for windowing.
 
 Implemented perspective-correct texture mapping, Z-buffering, six-plane frustum clipping, backface culling, OBJ loading, camera systems, and the underlying vector/matrix mathematics.
 
