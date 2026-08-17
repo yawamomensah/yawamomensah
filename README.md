@@ -34,9 +34,11 @@ The project focused on understanding what graphics APIs normally abstract away: 
 
 Built a production design platform with real-time canvas editing and subscription billing.
 
+Reduced database write volume by over **70%** by replacing per-frame state persistence with a 1-second atomic debounce pipeline.
+
 Solved a race condition between programmatic undo/redo restoration and history recording using a ref-based mutation guard, preventing history replay from corrupting the active undo stack.
 
-Built the backend API with Hono inside Next.js, sharing authentication state through middleware and maintaining end-to-end type safety.
+Built the backend API with **Hono** inside **Next.js**, sharing authentication state through middleware and maintaining end-to-end type safety.
 
 ### [Nodebase - Workflow Automation Platform](https://github.com/hyperactive-panda111/nodebase)
 
@@ -44,7 +46,7 @@ Built a visual workflow platform for orchestrating durable background jobs acros
 
 The execution engine topologically sorts user-defined graphs before execution, guaranteeing dependency-correct ordering regardless of canvas layout. Integrations follow a common four-file contract, allowing new services to be added without modifying shared dispatch logic.
 
-Execution is durable through Inngest, with live per-node status streamed to the canvas through realtime channels.
+Execution is durable through **Inngest**, with live per-node status streamed to the canvas through realtime channels.
 
 ---
 
@@ -64,9 +66,7 @@ These shaped how I approach systems problems:
 
 ## Currently
 
-Building the Nand2Tetris OS module - math routines and a memory allocator running on top of the Jack compiler and VM stack I've built.
-
-Also deepening systems knowledge through CS:APP and OSTEP.
+Deepening OS and kernel concepts through OSTEP while wrapping up memory allocation routines for my custom computing platform.
 
 Open to systems programming, compiler infrastructure, graphics engineering, backend infrastructure, and distributed systems roles.
 
