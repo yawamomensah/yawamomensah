@@ -1,58 +1,75 @@
 # Yaw Mensah
 
-**Backend Engineer & Systems Programmer** Systems-minded engineer focused on low-level performance, distributed architectures, and infrastructure that operates close to the hardware.
+I'm interested in the infrastructure layer that other software depends on but rarely sees - systems programming, distributed systems, compilers, runtimes, and performance.
 
-📧 yawamomensah@gmail.com | 🔗 [LinkedIn](https://www.linkedin.com/in/amo-mensah/)
-
----
-
-## 🛠️ Technical Stack
-* **Languages:** C, TypeScript, Node.js, Assembly (Hack)
-* **Backend & Infra:** PostgreSQL, MongoDB, Hono.js, DrizzleORM, Distributed Job Queues, WebSockets
-* **Systems & Graphics:** Hardware Description Languages (HDL), Computer Architecture, Core Parsing/Compiler Front-Ends, CPU-Based Rasterization Pipeline Design
+I learn by building things from first principles: remove the abstraction, implement what it hides, and understand why the abstraction exists in the first place.
 
 ---
 
-## 💻 Featured Systems Engineering
+## Systems Work
 
-### [Nand2Tetris — Pure C Computing Stack](https://github.com/hyperactive-panda111/nand2tetris)
-Architected and implemented a complete computing platform from raw NAND gates up to a high-level language compiler frontend in standard C and HDL.
-* **Zero-Allocation Tokenizer:** Designed an anchor/scout two-pointer scanning loop representing tokens as raw memory slices (`char*` + length) to completely eliminate heap allocation and copy overhead.
-* **O(1) Branching Optimization:** Collapsed lexical token recognition branching into a single indirect call per token using a static character classification dispatch table.
-* **Manual Runtime Environment:** Built a two-tier VM bytecode-to-assembly translator that manually manages runtime stack execution, handling pointer arithmetic, dynamic frame dismantling, nested context switches, and physical memory mapping.
-* **Validation:** Verified code generation complexity at a continuous **Rating 4 (Complex)** via CodeRabbit automated review pipelines.
+### [Nand2Tetris - Computing Platform from First Principles](https://github.com/hyperactive-panda111/nand2tetris)
 
-### [Real-Time 3D Software Renderer](https://github.com/hyperactive-panda111/3dsoftwarerenderer)
+Built a complete computing platform from NAND gates upward - boolean logic, ALU, CPU, memory, assembler, VM translator, and Jack compiler, implemented in HDL and C.
 
-![Lobster Flat Shading](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjdqMWM2NGF2dmN0bTNzZmU5dWYwcWlsaG9qMzZzbmJiN3dpaDZpNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HhhSdDA9dUYijGsrrS/giphy.gif)
-![Lobster Wireframe](https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTg5ZnFvbmc5bWl5Zm80eTB1aXM3ODIxMTBkanh6ajI5YXBiY2ZkMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/nLr7jMBivNf5VcECJl/giphy.gif)
-Developed a complete, fixed-function CPU-bound 3D graphics pipeline from scratch in pure C with zero graphics APIs (SDL2 used strictly for framebuffer windowing).
-* **Mechanical Sympathy & Cache Alignment:** Structured both the framebuffer and Z-buffer as flat 1D arrays (`y * width + x`) to match the rasterizer's horizontal scanline traversal. This sequential stride leverages the CPU's 64-byte cache lines (16 pixels/write) and triggers the hardware prefetcher to hide memory latency.
-* **Mathematical Precision:** Implemented perspective-correct texture mapping by interpolating rational functions ($u/w$, $v/w$, and $1/w$) in clip space to eliminate affine geometric warping.
-* **Algorithmic Optimizations:** Built a Sutherland-Hodgman polygon clipper operating in camera space to eliminate near-plane perspective divide singularities, alongside custom backface culling using camera-ray dot products.
+The VM translator implements virtual memory segments, arithmetic and logical operations, and a complete function calling convention in generated Hack assembly. The compiler pipeline extends from tokenization and parsing through code generation, with end-to-end execution verified through Pong.
 
----
+Currently building the OS module: math routines and a memory allocator running on top of the compiler and VM stack already built.
 
-## 🌐 Distributed Systems & Backend Production
+### [3D Graphics Engine](https://github.com/hyperactive-panda111/3dsoftwarerenderer)
 
-### [Distributed Workflow Automation Engine (Nodebase)](https://github.com/hyperactive-panda111/nodebase)
-A visual workflow orchestration platform managing multi-tenant background workers, state synchronization, and large language model integration boundaries.
-* **Durable Execution:** Architected resilient asynchronous execution chains using Inngest to manage distributed state machines and fault-tolerant long-running jobs.
-* **Real-Time Observability:** Implemented low-latency pipeline state distribution and execution tracking across active nodes using WebSockets.
+Built a CPU-based 3D rendering pipeline without graphics APIs - SDL is used only for windowing.
 
-### [High-Throughput Graphic Design SaaS Platform](https://github.com/hyperactive-panda111/canva_clone)
-A real-time canvas editing web infrastructure featuring asset state synchronization and programmatic billing pipelines.
-* **Database Write Optimization:** Engineered a custom debounced autosave architecture utilizing an atomic state skip-flag mechanism. **Reduced database write load by 70%** while entirely mitigating race conditions between the active UI undo-stack and the database persistence timer.
+Implemented perspective-correct texture mapping, Z-buffering, six-plane frustum clipping, backface culling, OBJ loading, camera systems, and the underlying vector/matrix mathematics.
+
+The project focused on understanding what graphics APIs normally abstract away: projection, rasterization, visibility, clipping, and perspective.
+
+<img src="https://raw.githubusercontent.com/hyperactive-panda111/3dsoftwarerenderer/main/assets/multi-mesh-annotated.png" alt="Annotated render showing multi-mesh loading, texture sampling, and wireframe overlay" width="700">
 
 ---
 
-## 📚 Deep Technical Influences
-* *Computer Systems: A Programmer's Perspective* (Bryant & O'Hallaron)
-* *The C Programming Language* (K&R)
-* *Writing Compilers and Interpreters* (Mak)
-* *Algorithmic Thinking (2nd Edition)* (Zingaro)
+## Production Work
+
+### [Canva Clone - Graphic Design SaaS](https://github.com/hyperactive-panda111/canva_clone)
+
+Built a production design platform with real-time canvas editing and subscription billing.
+
+Solved a race condition between programmatic undo/redo restoration and history recording using a ref-based mutation guard, preventing history replay from corrupting the active undo stack.
+
+Built the backend API with Hono inside Next.js, sharing authentication state through middleware and maintaining end-to-end type safety.
+
+### [Nodebase - Workflow Automation Platform](https://github.com/hyperactive-panda111/nodebase)
+
+Built a visual workflow platform for orchestrating durable background jobs across AI providers and third-party services.
+
+The execution engine topologically sorts user-defined graphs before execution, guaranteeing dependency-correct ordering regardless of canvas layout. Integrations follow a common four-file contract, allowing new services to be added without modifying shared dispatch logic.
+
+Execution is durable through Inngest, with live per-node status streamed to the canvas through realtime channels.
 
 ---
 
-## 🚀 Currently Engineering
-* Completing the final abstract-syntax-tree code generation and compilation phase for the Jack Language compiler.
+## Foundations
+
+These shaped how I approach systems problems:
+
+- Bryant & O'Hallaron - *Computer Systems: A Programmer's Perspective*
+- Kernighan & Ritchie - *The C Programming Language*
+- Petzold - *Code*
+- Nisan & Schocken - *The Elements of Computing Systems*
+- Zingaro - *Algorithmic Thinking*
+- Null & Lobur - *The Essentials of Computer Organization and Architecture*
+- Mak - *Writing Compilers and Interpreters*
+
+---
+
+## Currently
+
+Building the Nand2Tetris OS module - math routines and a memory allocator running on top of the Jack compiler and VM stack I've built.
+
+Also deepening systems knowledge through CS:APP and OSTEP.
+
+Open to systems programming, compiler infrastructure, graphics engineering, backend infrastructure, and distributed systems roles.
+
+---
+
+📧 yawamomensah@gmail.com · [LinkedIn](https://www.linkedin.com/in/amo-mensah/)
