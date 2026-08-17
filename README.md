@@ -2,7 +2,7 @@
 
 I'm interested in the infrastructure layer that other software depends on but rarely sees - systems programming, distributed systems, compilers, runtimes, and performance.
 
-I learn by building things from first principles: remove the abstraction, implement what it hides, and understand why the abstraction exists in the first place.
+I learn by building from first principles: remove the abstraction, implement what it hides, and understand why the abstraction exists in the first place.
 
 ---
 
@@ -12,7 +12,9 @@ I learn by building things from first principles: remove the abstraction, implem
 
 Built a complete computing platform from NAND gates upward - boolean logic, ALU, CPU, memory, assembler, VM translator, and Jack compiler, implemented in **HDL** and **C**.
 
-The VM translator implements virtual memory segments, arithmetic and logical operations, and a complete function calling convention in generated Hack assembly. The compiler pipeline extends from tokenization and parsing through code generation, with end-to-end execution verified through Pong.
+The VM translator implements virtual memory segments, arithmetic and logical operations, and a complete function calling convention in generated Hack assembly. Built the compiler pipeline from tokenization through parsing and code generation, with end-to-end execution verified through Pong.
+
+The implementation uses a **zero-allocation tokenizer** based on pointer-length slices, a **djb2 hash table** for constant-time command lookup, and a typed dispatch pipeline separating parsing from assembly emission.
 
 Currently building the OS module: math routines and a memory allocator running on top of the compiler and VM stack already built.
 
@@ -20,9 +22,9 @@ Currently building the OS module: math routines and a memory allocator running o
 
 Built a CPU-based 3D rendering pipeline in **C** without graphics APIs - SDL is used only for windowing.
 
-Eliminated up to **50%** of triangle rasterization prior to drawing by implementing mathematical backface culling, significantly reducing per-frame CPU overhead. Engineered perspective-correct texture mapping, Z-buffering, six-plane frustum clipping, OBJ loading, camera systems, and all underlying 3D matrix mathematics.
+Implemented perspective-correct texture mapping, Z-buffering, six-plane frustum clipping, OBJ loading, camera systems, and the underlying 3D matrix mathematics.
 
-The project focused on understanding what graphics APIs normally abstract away: projection, rasterization, visibility, clipping, and perspective.
+Optimized the rasterization pipeline around **contiguous framebuffer/depth-buffer layouts and sequential memory access**, allowing CPU cache locality and hardware prefetching to work with the renderer's access pattern. Mathematical backface culling eliminates up to **50% of triangles before rasterization**.
 
 <img src="https://raw.githubusercontent.com/hyperactive-panda111/3dsoftwarerenderer/main/assets/renderer-annotated.png" alt="Annotated render showing multi-mesh loading, texture sampling, and wireframe overlay" width="700">
 
@@ -44,9 +46,11 @@ Built the backend API with **Hono** inside **Next.js**, sharing authentication s
 
 Built a visual workflow platform for orchestrating durable background jobs across AI providers and third-party services.
 
-The execution engine topologically sorts user-defined graphs before execution, guaranteeing dependency-correct ordering regardless of canvas layout. Integrations follow a common four-file contract, allowing new services to be added without modifying shared dispatch logic.
+The execution engine **topologically sorts user-defined graphs** before execution, guaranteeing dependency-correct ordering regardless of canvas layout. Cross-node context propagation allows downstream nodes to reference upstream execution results through templated configuration.
 
-Execution is durable through **Inngest**, with live per-node status streamed to the canvas through realtime channels.
+Integrations follow a common **four-file contract**, allowing new services to be added without modifying shared dispatch logic. Six integrations currently use the architecture.
+
+Execution is durable through **Inngest**, with retryable and non-retryable failures handled separately and live per-node status streamed to the canvas through realtime channels.
 
 ---
 
@@ -66,7 +70,7 @@ These shaped how I approach systems problems:
 
 ## Currently
 
-Deepening OS and kernel concepts through OSTEP while wrapping up memory allocation routines for my custom computing platform.
+Deepening OS and kernel concepts through **OSTEP** while wrapping up memory allocation routines for my custom computing platform.
 
 Open to systems programming, compiler infrastructure, graphics engineering, backend infrastructure, and distributed systems roles.
 
