@@ -20,7 +20,7 @@ Currently building the OS module: math routines and a memory allocator running o
 
 Built a CPU-based 3D rendering pipeline in **C** without graphics APIs - SDL is used only for windowing.
 
-Implemented perspective-correct texture mapping, Z-buffering, six-plane frustum clipping, backface culling, OBJ loading, camera systems, and the underlying vector/matrix mathematics.
+Eliminated up to **50%** of triangle rasterization prior to drawing by implementing mathematical backface culling, significantly reducing per-frame CPU overhead. Engineered perspective-correct texture mapping, Z-buffering, six-plane frustum clipping, OBJ loading, camera systems, and all underlying 3D matrix mathematics.
 
 The project focused on understanding what graphics APIs normally abstract away: projection, rasterization, visibility, clipping, and perspective.
 
