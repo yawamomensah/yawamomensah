@@ -18,7 +18,7 @@ The implementation uses a **zero-allocation tokenizer** based on pointer-length 
 
 Currently building the OS module: math routines and a memory allocator running on top of the compiler and VM stack already built.
 
-### [3D Graphics Engine](https://github.com/hyperactive-panda111/3dsoftwarerenderer)
+### [3D Graphics Engine](https://github.com/hyperactive-panda111/3dgraphicengine)
 
 Built a CPU-based 3D rendering pipeline in **C** without graphics APIs - SDL is used only for windowing.
 
