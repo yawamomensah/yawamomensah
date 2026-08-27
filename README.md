@@ -8,7 +8,7 @@ I learn by building from first principles: remove the abstraction, implement wha
 
 ## Systems Work
 
-### [Nand2Tetris - Computing Platform from First Principles](https://github.com/hyperactive-panda111/nand2tetris)
+### [Nand2Tetris - Computing Platform from First Principles](https://github.com/yawamomensah/nand2tetris)
 
 Built a complete computing platform from NAND gates upward - boolean logic, ALU, CPU, memory, assembler, VM translator, and Jack compiler, implemented in **HDL** and **C**.
 
@@ -18,7 +18,7 @@ The implementation uses a **zero-allocation tokenizer** based on pointer-length 
 
 Currently building the OS module: math routines and a memory allocator running on top of the compiler and VM stack already built.
 
-### [3D Graphics Engine](https://github.com/hyperactive-panda111/3dgraphicsengine)
+### [3D Graphics Engine](https://github.com/yawamomensah/3dgraphicsengine)
 
 Built a CPU-based 3D rendering pipeline in **C** without graphics APIs - SDL is used only for windowing.
 
@@ -32,7 +32,7 @@ Optimized the rasterization pipeline around **contiguous framebuffer/depth-buffe
 
 ## Production Work
 
-### [Canva Clone - Graphic Design SaaS](https://github.com/hyperactive-panda111/canva_clone)
+### [Canva Clone - Graphic Design SaaS](https://github.com/yawamomensah/canva_clone)
 
 Built a production design platform with real-time canvas editing and subscription billing.
 
@@ -42,7 +42,7 @@ Solved a race condition between programmatic undo/redo restoration and history r
 
 Built the backend API with **Hono** inside **Next.js**, sharing authentication state through middleware and maintaining end-to-end type safety.
 
-### [Nodebase - Workflow Automation Platform](https://github.com/hyperactive-panda111/nodebase)
+### [Nodebase - Workflow Automation Platform](https://github.com/yawamomensah/nodebase)
 
 Built a visual workflow platform for orchestrating durable background jobs across AI providers and third-party services.
 
