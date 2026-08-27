@@ -32,7 +32,7 @@ Optimized the rasterization pipeline around **contiguous framebuffer/depth-buffe
 
 ## Production Work
 
-### [Canva Clone - Graphic Design SaaS](https://github.com/yawamomensah/canva_clone)
+### [Graphic Design SaaS - Graphic Design SaaS](https://github.com/yawamomensah/canva_clone)
 
 Built a production design platform with real-time canvas editing and subscription billing.
 
