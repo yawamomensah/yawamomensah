@@ -1,79 +1,29 @@
 # Yaw Mensah
 
-I'm interested in the infrastructure layer that other software depends on but rarely sees - systems programming, distributed systems, compilers, runtimes, and performance.
-
-I learn by building from first principles: remove the abstraction, implement what it hides, and understand why the abstraction exists in the first place.
+Backend & systems engineer building from first principles — spanning **compilers, runtimes, low-latency telemetry, and distributed workflow infrastructure** in **C, TypeScript, Node.js, and PostgreSQL**.
 
 ---
 
-## Systems Work
+## Systems & Low-Level Engineering
 
-### [Nand2Tetris - Computing Platform from First Principles](https://github.com/yawamomensah/nand2tetris)
+* **[16-Bit Computing Platform & Jack Compiler](https://github.com)** (`HDL`, `C`, `GitHub Actions`): Built a complete computing stack from NAND gates upward, featuring a zero-allocation tokenizer, djb2 hash table, and automated CI tests running `Pong`.
+* **[CPU-Based 3D Graphics Engine](https://github.com)** (`C`, `SDL2`): Engineered a fixed-function software 3D rendering pipeline with perspective-correct texture mapping, Z-buffering, frustum clipping, and cache-aligned rasterization.
 
-Built a complete computing platform from NAND gates upward - boolean logic, ALU, CPU, memory, assembler, VM translator, and Jack compiler, implemented in **HDL** and **C**.
-
-The VM translator implements virtual memory segments, arithmetic and logical operations, and a complete function calling convention in generated Hack assembly. Built the compiler pipeline from tokenization through parsing and code generation, with end-to-end execution verified through Pong.
-
-The implementation uses a **zero-allocation tokenizer** based on pointer-length slices, a **djb2 hash table** for constant-time command lookup, and a typed dispatch pipeline separating parsing from assembly emission.
-
-Currently building the OS module: math routines and a memory allocator running on top of the compiler and VM stack already built.
-
-### [3D Graphics Engine](https://github.com/yawamomensah/3dgraphicsengine)
-
-Built a CPU-based 3D rendering pipeline in **C** without graphics APIs - SDL is used only for windowing.
-
-Implemented perspective-correct texture mapping, Z-buffering, six-plane frustum clipping, OBJ loading, camera systems, and the underlying 3D matrix mathematics.
-
-Optimized the rasterization pipeline around **contiguous framebuffer/depth-buffer layouts and sequential memory access**, allowing CPU cache locality and hardware prefetching to work with the renderer's access pattern. Mathematical backface culling eliminates up to **50% of triangles before rasterization**.
-
-<img src="https://raw.githubusercontent.com/yawamomensah/3dgraphicsengine/main/assets/renderer-annotated.png" alt="Annotated render showing multi-mesh loading, texture sampling, and wireframe overlay" width="700">
+<img src="https://github.com/raw/main/assets/renderer-annotated.png" alt="CPU software renderer showing multi-mesh loading, texture sampling, and wireframe overlay" width="650" />
 
 ---
 
-## Production Work
+## Distributed Backend & AI Infrastructure
 
-### [Graphic Design SaaS](https://github.com/yawamomensah/canva_clone)
-
-Built a production design platform with real-time canvas editing and subscription billing.
-
-Reduced database write volume by over **70%** by replacing per-frame state persistence with a 1-second atomic debounce pipeline.
-
-Solved a race condition between programmatic undo/redo restoration and history recording using a ref-based mutation guard, preventing history replay from corrupting the active undo stack.
-
-Built the backend API with **Hono** inside **Next.js**, sharing authentication state through middleware and maintaining end-to-end type safety.
-
-### [Nodebase - Workflow Automation Platform](https://github.com/yawamomensah/nodebase)
-
-Built a visual workflow platform for orchestrating durable background jobs across AI providers and third-party services.
-
-The execution engine **topologically sorts user-defined graphs** before execution, guaranteeing dependency-correct ordering regardless of canvas layout. Cross-node context propagation allows downstream nodes to reference upstream execution results through templated configuration.
-
-Integrations follow a common **four-file contract**, allowing new services to be added without modifying shared dispatch logic. Six integrations currently use the architecture.
-
-Execution is durable through **Inngest**, with retryable and non-retryable failures handled separately and live per-node status streamed to the canvas through realtime channels.
+* **[Nodebase — Distributed Workflow Orchestration Engine](https://github.com)** ([Live Demo](https://vercel.app)) (`TypeScript`, `Next.js`, `Inngest`, `PostgreSQL`): Architected an asynchronous workflow engine with topological DAG sorting and durable multi-step execution.
+* **[AI Agency — Multi-Agent Workspace & Sandboxed Execution](https://github.com)** (`TypeScript`, `Next.js`, `Trigger.dev`, `Daytona`, `Drizzle`): Built a collaborative multi-agent workspace utilizing isolated Daytona sandboxes and Trigger.dev streaming.
+* **[Real-Time Sports & Match Telemetry Backend](https://github.com)** (`Node.js`, `Express`, `WebSockets`, `PostgreSQL`): Created a WebSocket telemetry server handling 1,000+ msgs/sec at sub-10ms wire latency with Arcjet rate limiting.
+* **[Multi-Tenant Graphic Design SaaS (MVP Prototype)](https://github.com)** (`TypeScript`, `Next.js`, `Hono`, `PostgreSQL`): Reduced database write volume by 70%+ via an atomic debounce pipeline and shared validation middleware.
 
 ---
 
-## Foundations
+## Core Foundations & Contact
 
-These shaped how I approach systems problems:
-
-- Bryant & O'Hallaron - *Computer Systems: A Programmer's Perspective*
-- Kernighan & Ritchie - *The C Programming Language*
-- Petzold - *Code*
-- Nisan & Schocken - *The Elements of Computing Systems*
-- Zingaro - *Algorithmic Thinking*
-- Null & Lobur - *The Essentials of Computer Organization and Architecture*
-- Mak - *Writing Compilers and Interpreters*
-
----
-
-## Currently
-
-Deepening OS and kernel concepts through **OSTEP** while wrapping up memory allocation routines for my custom computing platform.
-
-Open to systems programming, compiler infrastructure, graphics engineering, backend infrastructure, and distributed systems roles.
-
----
-
-📧 yawamomensah@gmail.com · [LinkedIn](https://www.linkedin.com/in/amo-mensah/)
+* **Systems Reading:** CS:APP · K&R · *The Elements of Computing Systems* · OSTEP
+* **Roles:** Open to **Backend, Distributed Systems, AI Infrastructure, and Systems Engineering** roles (EMEA Remote or Relocation).
+* **Connect:** [yawamomensah@gmail.com](mailto:yawamomensah@gmail.com) · [LinkedIn](https://www.linkedin.com/in/amo-mensah)
