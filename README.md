@@ -18,7 +18,7 @@ Backend & systems engineer building from first principles — spanning **compile
 * **[Nodebase — Distributed Workflow Orchestration Engine](https://github.com/yawamomensah/nodebase)** (`TypeScript`, `Next.js`, `Inngest`, `PostgreSQL`): Architected an asynchronous workflow engine with topological DAG sorting and durable multi-step execution.
 * **[AI Agency — Multi-Agent Workspace & Sandboxed Execution](https://github.com/yawamomensah/ai-agency)** (`TypeScript`, `Next.js`, `Trigger.dev`, `Daytona`, `Drizzle`): Built a collaborative multi-agent workspace utilizing isolated Daytona sandboxes and Trigger.dev streaming.
 * **[Real-Time Sports & Match Telemetry Backend](https://github.com/yawamomensah/realtime-sports-backend)** (`Node.js`, `Express`, `WebSockets`, `PostgreSQL`): Created a WebSocket telemetry server handling 1,000+ msgs/sec at sub-10ms wire latency with Arcjet rate limiting.
-* **[Multi-Tenant Graphic Design SaaS (MVP Prototype)](https://github.com/yawamomensah/cadcraft)** (`TypeScript`, `Next.js`, `Hono`, `PostgreSQL`): Reduced database write volume by 70%+ via an atomic debounce pipeline and shared validation middleware.
+* **[Multi-Tenant Graphic Design SaaS (MVP Prototype)](https://github.com/yawamomensah/canvas-editor-mvp)** (`TypeScript`, `Next.js`, `Hono`, `PostgreSQL`): Reduced database write volume by 70%+ via an atomic debounce pipeline and shared validation middleware.
 
 ---
 
