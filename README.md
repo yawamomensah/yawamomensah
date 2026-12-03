@@ -26,7 +26,7 @@ Implemented perspective-correct texture mapping, Z-buffering, six-plane frustum 
 
 Optimized the rasterization pipeline around **contiguous framebuffer/depth-buffer layouts and sequential memory access**, allowing CPU cache locality and hardware prefetching to work with the renderer's access pattern. Mathematical backface culling eliminates up to **50% of triangles before rasterization**.
 
-<img src="https://raw.githubusercontent.com/yawamomensah/3dsoftwarerenderer/main/assets/renderer-annotated.png" alt="Annotated render showing multi-mesh loading, texture sampling, and wireframe overlay" width="700">
+<img src="https://github.com/yawamomensah/3dgraphicsengine/assets/renderer-annotated.png" alt="Annotated render showing multi-mesh loading, texture sampling, and wireframe overlay" width="700">
 
 ---
 
