@@ -9,7 +9,7 @@ Backend & systems engineer building from first principles — spanning **compile
 * **[16-Bit Computing Platform & Jack Compiler](https://github.com)** (`HDL`, `C`, `GitHub Actions`): Built a complete computing stack from NAND gates upward, featuring a zero-allocation tokenizer, djb2 hash table, and automated CI tests running `Pong`.
 * **[CPU-Based 3D Graphics Engine](https://github.com)** (`C`, `SDL2`): Engineered a fixed-function software 3D rendering pipeline with perspective-correct texture mapping, Z-buffering, frustum clipping, and cache-aligned rasterization.
 
-<img src="https://github.com/raw/main/assets/renderer-annotated.png" alt="CPU software renderer showing multi-mesh loading, texture sampling, and wireframe overlay" width="650" />
+<img src="https://raw.githubusercontent.com/yawamomensah/3dgraphicsengine/main/assets/renderer-annotated.png" alt="CPU software renderer showing multi-mesh loading, texture sampling, and wireframe overlay" width="650" />
 
 ---
 
